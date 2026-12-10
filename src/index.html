@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./output.css">
+    <title>Car Rental | Home</title>
+</head>
+
+<body>
+    <header>
+        <nav class="container flex justify-between items-center py-5" aria-label="Main navigation">
+            <!-- Logo -->
+            <a href="index.html" aria-label="Car Rental Home">
+                <img src="../multimedia/cr_logo.svg" alt="Car Rental Logo">
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="flex gap-5">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="vehicles.html">Vehicles</a></li>
+                <li><a href="vehicle_details.html">Details</a></li>
+                <li><a href="about_us.html">About Us</a></li>
+                <li><a href="contact-us.html">Contact Us</a></li>
+            </ul>
+
+            <!-- Contact Info -->
+            <div class="flex items-center gap-2">
+                <img src="../multimedia/cr_phone.svg" alt="" aria-hidden="true">
+                <div>
+                    <p class="text-sm">Need help?</p>
+                    <a href="tel:+2348081490629" class="font-bold font-work-sans">+234 808 149 0629</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="font-work-sans">
+        <section class="container">
+            <div class="bg-[#5937E0] rounded-2xl relative overflow-hidden">
+                <!-- Background Design Image -->
+                <img class="absolute inset-0 w-full h-full object-cover z-0" src="../multimedia/hero-design.png" alt=""
+                    aria-hidden="true">
+
+                <!-- Hero Car Image - Centered -->
+                <img class="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 max-w-lg"
+                    src="../multimedia/hero-image.png" alt="Luxury car">
+
+                <div class="px-10 py-16 grid grid-cols-[1fr_0.5fr] items-center gap-10 relative z-20">
+                    <!-- Left Content -->
+                    <div class="text-left text-white space-y-4">
+                        <h1 class="font-extrabold text-6xl">Experience the road like never before</h1>
+
+                        <p class="text-sm text-gray-200 w-4/5 mb-5">
+                            Choose from trusted cars, flexible plans, and transparent pricing. Book in minutes and
+                            drive with confidence anywhere your trip takes you.
+                        </p>
+
+                        <a class="inline-block rounded-md bg-[#FF9E0C] px-6 py-3 text-sm font-medium transition hover:bg-orange-600"
+                            href="#vehicles">
+                            View all cars
+                        </a>
+                    </div>
+
+                    <!-- Booking Form -->
+                    <div class="bg-white space-y-8 px-5 py-8 rounded-xl shadow-lg">
+                        <h2 class="text-center text-2xl font-semibold">Book your car</h2>
+
+                        <form class="space-y-3">
+                            <div class="relative">
+                                <label for="car-type" class="sr-only">Car type</label>
+                                <select id="car-type"
+                                    class="border w-full p-2 pr-10 border-gray-50 rounded-xl bg-[#FAFAFA] appearance-none">
+                                    <option value="">Car type</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <img class="w-4 h-4" src="../multimedia/selectarrow.svg" alt="">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="rental-place" class="sr-only">Place of rental</label>
+                                <select id="rental-place"
+                                    class="border w-full p-2 pr-10 border-gray-50 rounded-xl bg-[#FAFAFA] appearance-none">
+                                    <option value="">Place of rental</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <img class="w-4 h-4" src="../multimedia/selectarrow.svg" alt="">
+                                </div>
+                            </div>
+
+                            <div class="relative">
+                                <label for="return-place" class="sr-only">Place of return</label>
+                                <select id="return-place"
+                                    class="border w-full p-2 pr-10 border-gray-50 rounded-xl bg-[#FAFAFA] appearance-none">
+                                    <option value="">Place of return</option>
+                                </select>
+                                <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                                    <img class="w-4 h-4" src="../multimedia/selectarrow.svg" alt="">
+                                </div>
+                            </div>
+
+                            <div class="flex p-2 justify-between bg-[#FAFAFA] rounded-xl px-3 items-center">
+                                <p>Rental date</p>
+                                <img class="w-4 h-4" src="../multimedia/calendar-logo.svg" alt="">
+                            </div>
+
+                            <div class="flex p-2 justify-between bg-[#FAFAFA] rounded-xl px-3 items-center">
+                                <p>Return date</p>
+                                <img class="w-4 h-4" src="../multimedia/calendar-logo.svg" alt="">
+                            </div>
+
+                            <button type="submit"
+                                class="w-full mt-6 text-white rounded-xl p-2 bg-[#FF9E0C] hover:bg-orange-600 transition">
+                                Book now
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="flex text-center py-10">
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <img src="../multimedia/location-logo.svg" alt="">
+                    <h3 class="text-lg font-semibold">Availability</h3>
+                    <p>Pick up and drop off from convenient city locations with real-time vehicle availability.</p>
+                </div>
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <img src="../multimedia/car-logo.svg" alt="">
+                    <h3 class="text-lg font-semibold">Comfort</h3>
+                    <p>Modern interiors, smooth handling, and well-maintained vehicles for every kind of journey.</p>
+                </div>
+                <div class="flex flex-col items-center justify-center space-y-4">
+                    <img src="../multimedia/wallet-logo.svg" alt="">
+                    <h3 class="text-lg font-semibold">Savings</h3>
+                    <p>Affordable daily rates, weekend deals, and clear pricing with no hidden charges.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="grid grid-cols-2 items-center justify-center pl-20">
+                <img class="h-10/12" src="../multimedia/couple-beside-car.png" alt="">
+                <ul class="space-y-5">
+                    <li>
+                        <div class="flex items-center gap-4">
+                            <span class="py-0.5 px-2.5 rounded-full text-white bg-[#5937E0] text-sm">1</span>
+                            <h4 class="font-semibold">Choose Your Car</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">Browse sedans, SUVs, and premium models, then pick the
+                            ride that fits your plan and budget.</p>
+                    </li>
+                    <li>
+                        <div class="flex items-center gap-4">
+                            <span class="py-0.5 px-2 rounded-full text-white bg-[#5937E0] text-sm">2</span>
+                            <h4 class="font-semibold">Select Dates and Location</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">Set your pickup city, return point, and rental period to
+                            instantly view available options.</p>
+                    </li>
+                    <li>
+                        <div class="flex items-center gap-4">
+                            <span class="py-0.5 px-2 rounded-full text-white bg-[#5937E0] text-sm">3</span>
+                            <h4 class="font-semibold">Confirm Your Booking</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">Complete your reservation in a few clicks and receive
+                            instant confirmation by email.</p>
+                    </li>
+                    <li>
+                        <div class="flex items-center gap-4">
+                            <span class="py-0.5 px-2 rounded-full text-white bg-[#5937E0] text-sm">4</span>
+                            <h4 class="font-semibold">Pick Up and Drive</h4>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-4">Collect your car, verify the quick checklist, and get on
+                            the road with 24/7 support available when needed.</p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="vehicles" class="container py-10 space-y-4">
+            <div class="flex justify-between items-center">
+                <h1 class="text-4xl font-bold w-sm">Choose the car that suits you</h1>
+                <a class="font-semibold" href="">View all <span><img class="inline w-4"
+                            src="../multimedia/arrow-right.svg" alt=""></span></a>
+            </div>
+            <p id="car-status" class="text-sm text-gray-500"></p>
+            <div id="car-grid" class="grid grid-cols-3 gap-6">
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Toyota Camry</p>
+                            <p class="text-xs text-gray-500">Sedan</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$45</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Gasoline</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block bg-[#5937E0] rounded-lg p-2 text-white text-center text-sm">View Details</a>
+                </div>
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Honda CR-V</p>
+                            <p class="text-xs text-gray-500">SUV</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$58</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Gasoline</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block bg-[#5937E0] text-sm rounded-lg p-2 text-white text-center">View Details</a>
+                </div>
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">BMW 3 Series</p>
+                            <p class="text-xs text-gray-500">Sedan</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$89</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Premium</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
+                </div>
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Ford Explorer</p>
+                            <p class="text-xs text-gray-500">SUV</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$74</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Gasoline</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
+                </div>
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Kia Carnival</p>
+                            <p class="text-xs text-gray-500">Minivan</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$65</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Gasoline</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
+                </div>
+                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                    <img class="w-full" src="../multimedia/toyota.png" alt="">
+                    <div class="flex justify-between">
+                        <div>
+                            <p class="font-semibold">Tesla Model 3</p>
+                            <p class="text-xs text-gray-500">Sedan</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-[#5937E0]">$95</p>
+                            <p class="text-xs text-gray-500">per day</p>
+                        </div>
+                    </div>
+                    <ul class="flex justify-between">
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/gear-shift.svg" alt="">
+                            <p class="text-xs text-gray-500">Automatic</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/fuel-tank.svg" alt="">
+                            <p class="text-xs text-gray-500">Electric</p>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <img src="../multimedia/air-conditioner.svg" alt="">
+                            <p class="text-xs text-gray-500">Air Conditioner</p>
+                        </li>
+                    </ul>
+                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="bg-[#5937E0] rounded-2xl relative overflow-hidden">
+                <!-- Background design SVG -->
+                <img class="absolute inset-0 w-full h-full object-cover z-0" src="../multimedia/second-hero-design.svg"
+                    alt="" aria-hidden="true">
+
+                <!-- Car image -->
+                <img class="absolute bottom-0 left-1/2 mix-blend-multiply -translate-x-1/2 max-w-lg z-10"
+                    src="../multimedia/second-hero-image.png" alt="car">
+
+                <!-- Content -->
+                <div class="text-center p-20 z-20 relative flex flex-col items-center space-y-6">
+                    <h1 class="text-white text-4xl font-bold">Facts In Numbers</h1>
+
+                    <p class="text-sm text-gray-200 w-3/5">
+                        From everyday commutes to long road trips, thousands of drivers trust our service for
+                        reliability, comfort, and value every day.
+                    </p>
+
+                    <!-- Stats container with proper spacing -->
+                    <div class="flex gap-10 mt-8 w-full text-left">
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-lg flex-1">
+                            <img src="../multimedia/car-bg.svg" alt="">
+                            <div>
+                                <h5 class="font-bold text-lg">540+</h5>
+                                <p class="text-sm text-gray-600">Cars</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-lg flex-1">
+                            <img src="../multimedia/love-bg.svg" alt="">
+                            <div>
+                                <h5 class="font-bold text-lg">20k+</h5>
+                                <p class="text-sm text-gray-600">Customers</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-lg flex-1">
+                            <img src="../multimedia/calendar-bg.svg" alt="">
+                            <div>
+                                <h5 class="font-bold text-lg">25+</h5>
+                                <p class="text-sm text-gray-600">Years</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-white p-4 rounded-lg flex-1">
+                            <img src="../multimedia/speedometer-bg.svg" alt="">
+                            <div>
+                                <h5 class="font-bold text-lg">20m+</h5>
+                                <p class="text-sm text-gray-600">Miles</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container py-10 my-10">
+            <div class="grid grid-cols-2 items-center gap-28">
+                <div class="space-y-8">
+                    <h1 class="text-4xl font-bold w-3xs leading-10">Download the mobile app</h1>
+                    <p class="text-xs text-gray-400">Book faster, manage reservations, extend trips, and access support
+                        right from your phone. Available on iOS and Android.</p>
+                    <div class="flex gap-5">
+                        <img src="../multimedia/App Store.png" alt="">
+                        <img src="../multimedia/Google Play.png" alt="">
+                    </div>
+                </div>
+                <div class="relative h-150 w-[25rem]">
+                    <img class="absolute top-0 right-0" src="../multimedia/phone.png" alt="">
+                    <img class="absolute bottom-0 left-0" src="../multimedia/phone.png" alt="">
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="relative bg-[#5937E0] rounded-2xl overflow-hidden">
+                <!-- Background design SVG -->
+                <img class="absolute left-0 top-10 w-3/5 h-1/2 object-cover z-0"
+                    src="../multimedia/third-hero-design.svg" alt="" aria-hidden="true">
+
+                <!-- Hero car image -->
+                <img class="absolute right-10 top-1/2 -translate-y-1/2 z-10 max-w-lg"
+                    src="../multimedia/third-hero-image.png" alt="Luxury car">
+
+                <!-- Content -->
+                <div class="text-white w-1/2 p-20 z-20 relative space-y-8">
+                    <h1 class="font-bold text-4xl">
+                        Find your next ride in seconds.
+                    </h1>
+
+                    <p class="text-sm text-gray-300">
+                        Enter your city to explore available cars, compare rates, and reserve the right vehicle for
+                        your next trip.
+                    </p>
+
+                    <!-- Search form -->
+                    <form class="flex items-center gap-2 p-3 rounded-xl bg-white w-full md:w-4/5"
+                        onsubmit="handleSearch(event)">
+                        <label for="city-search" class="sr-only">City</label>
+                        <input type="text" id="city-search"
+                            class="flex-1 text-gray-700 placeholder-gray-500 focus:outline-none bg-transparent"
+                            placeholder="City" required>
+
+                        <button type="submit"
+                            class="px-6 py-2 rounded-lg bg-[#FF9E0C] text-white font-medium transition hover:bg-orange-600 active:scale-95">
+                            Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container py-16 space-y-12">
+            <!-- Top Section: Logo & Contact Info -->
+            <div class="flex justify-between">
+                <!-- Logo -->
+                <div>
+                    <a href="index.html" aria-label="Car Rental Home">
+                        <img src="../multimedia/cr_logo.svg" alt="Car Rental Logo" class="">
+                    </a>
+                </div>
+
+                <!-- Address -->
+                <div class="flex gap-3 items-center">
+                    <img src="../multimedia/location-bg.svg" alt="" aria-hidden="true" class="flex-shrink-0 w-14 h-14">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Address</p>
+                        <h5 class="font-semibold text-gray-900">Oxford Ave. Cary, NC 27511</h5>
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="flex gap-3 items-center">
+                    <img src="../multimedia/email-bg.svg" alt="" aria-hidden="true" class="flex-shrink-0 w-14 h-14">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Email</p>
+                        <a href="mailto:adewusisamuel6@gmail.com"
+                            class="font-semibold text-gray-900 hover:text-[#5937E0] transition">
+                            adewusisamuel6@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="flex gap-3 items-center">
+                    <img src="../multimedia/phone-bg.svg" alt="" aria-hidden="true" class="flex-shrink-0 w-14 h-14">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Phone</p>
+                        <a href="tel:+2348081490629"
+                            class="font-semibold text-gray-900 hover:text-[#5937E0] transition">
+                            +234 808 149 0629
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Section: Links & Apps -->
+            <div class="flex gap-14">
+                <!-- About & Social -->
+                <div class="w-1/3">
+                    <p class="text-gray-800 mb-4 font-bold w-9/12">
+                        Reliable rentals, fair pricing, and responsive support to keep your travel plans moving.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="#" aria-label="Facebook" class="hover:opacity-70 transition">
+                            <img src="../multimedia/facebook.svg" alt="" class="w-5 h-5">
+                        </a>
+                        <a href="#" aria-label="Instagram" class="hover:opacity-70 transition">
+                            <img src="../multimedia/instagram.svg" alt="" class="w-5 h-5">
+                        </a>
+                        <a href="#" aria-label="Twitter" class="hover:opacity-70 transition">
+                            <img src="../multimedia/twitter.svg" alt="" class="w-5 h-5">
+                        </a>
+                        <a href="#" aria-label="YouTube" class="hover:opacity-70 transition">
+                            <img src="../multimedia/youtube.svg" alt="" class="w-5 h-5">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="flex justify-between w-full">
+                    <!-- Useful Links -->
+                    <nav>
+                        <h3 class="font-bold text-gray-800 mb-4">Useful links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#about" class="text-sm text-gray-600 hover:text-[#5937E0] transition">About
+                                    us</a>
+                            </li>
+                            <li><a href="#contact" class="text-sm text-gray-600 hover:text-[#5937E0] transition">Contact
+                                    us</a></li>
+                            <li><a href="#gallery"
+                                    class="text-sm text-gray-600 hover:text-[#5937E0] transition">Gallery</a>
+                            </li>
+                            <li><a href="#blog" class="text-sm text-gray-600 hover:text-[#5937E0] transition">Blog</a>
+                            </li>
+                            <li><a href="#faq" class="text-sm text-gray-600 hover:text-[#5937E0] transition">F.A.Q</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- Vehicles -->
+                    <nav>
+                        <h3 class="font-bold text-gray-800 mb-4">Vehicles</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#sedan" class="text-sm text-gray-600 hover:text-[#5937E0] transition">Sedan</a>
+                            </li>
+                            <li><a href="#cabriolet"
+                                    class="text-sm text-gray-600 hover:text-[#5937E0] transition">Cabriolet</a></li>
+                            <li><a href="#pickup"
+                                    class="text-sm text-gray-600 hover:text-[#5937E0] transition">Pickup</a>
+                            </li>
+                            <li><a href="#minivan"
+                                    class="text-sm text-gray-600 hover:text-[#5937E0] transition">Minivan</a>
+                            </li>
+                            <li><a href="#suv" class="text-sm text-gray-600 hover:text-[#5937E0] transition">SUV</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <!-- Download App -->
+                    <div class="w-[11rem]">
+                        <h3 class="font-bold text-gray-800 mb-4">Download App</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="block hover:opacity-80 transition">
+                                <img src="../multimedia/App Store.png" alt="Download on App Store" class="h-12 w-full">
+                            </a>
+                            <a href="#" class="block hover:opacity-80 transition">
+                                <img src="../multimedia/Google Play.png" alt="Download on Google Play"
+                                    class="h-12 w-full">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Copyright -->
+        <div class="border-t border-gray-200  py-6">
+            <p class="text-center text-xs text-gray-600">
+                Copyright Car Rental 2024. Design by Figma.guru. Developed by Samuel
+            </p>
+        </div>
+    </footer>
+    <!-- <script type="module" src="./index-cars.js"></script> -->
+</body>
+
+</html>
+
