@@ -1,7 +1,9 @@
-import { auth } from "./firebase.js";
-import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { auth, db } from "./firebase.js";
+import { createUserWithEmailAndPassword, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const signupForm = document.getElementById("signup-form");
+const fullNameInput = document.getElementById("signup-fullname");
 const emailInput = document.getElementById("signup-email");
 const passwordInput = document.getElementById("signup-password");
 const showPassword = document.getElementById("show-password");
@@ -35,14 +37,39 @@ signupForm.addEventListener("submit", async (e) => {
     e.preventDefault();
 
     authMessage.textContent = "";
+
+    const email = emailInput.value.trim();
+    const fullName = fullNameInput.value.trim();
+
+    if (!fullName) {
+        showError("Please enter your full name.");
+        return;
+    }
+
+    let userCredential;
     setLoading(true);
 
     try {
-        await createUserWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+        userCredential = await createUserWithEmailAndPassword(auth, email, passwordInput.value);
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+            fullName: fullName,
+            email: email,
+            role: "user",
+            createdAt: serverTimestamp(),
+        });
         window.location.href = "index.html";
     } catch (error) {
         showError(errorMessages[error.code] ?? "Something went wrong. Please try again.");
         console.error(error);
+
+        if (userCredential) {
+            try {
+                await deleteUser(userCredential.user);
+            } catch (deleteError) {
+                console.error(deleteError);
+            }
+        }
+
         setLoading(false);
     }
 });
