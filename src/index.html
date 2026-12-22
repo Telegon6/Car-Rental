@@ -10,6 +10,21 @@
 
 <body>
     <header>
+        <div class="container py-2 text-sm">
+            <div id="nav-logged-out" class="hidden">
+                <div class="flex justify-end gap-3 px-2">
+                    <a href="login.html" class="font-semibold text-[#5937E0]">Login</a>
+                    <span aria-hidden="true" class="text-[#5937E0]">|</span>
+                    <a href="sign_up.html" class="font-semibold text-[#5937E0]">Sign up</a>
+                </div>
+            </div>
+            <div id="nav-logged-in" class="hidden">
+                <div class="flex items-center justify-between px-2">
+                    <p id="nav-welcome" class="font-semibold">Welcome</p>
+                    <button id="logout-button" type="button" class="font-bold text-[#5937E0] cursor-pointer">Logout</button>
+                </div>
+            </div>
+        </div>
         <nav class="container flex justify-between items-center py-5" aria-label="Main navigation">
             <!-- Logo -->
             <a href="index.html" aria-label="Car Rental Home">
@@ -19,7 +34,7 @@
             <!-- Navigation Links -->
             <ul class="flex gap-5">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="vehicles.html">Vehicles</a></li>               
+                <li><a href="vehicles.html">Vehicles</a></li>
                 <li><a href="about_us.html">About Us</a></li>
                 <li><a href="contact-us.html">Contact Us</a></li>
             </ul>
@@ -456,8 +471,7 @@
                     </p>
 
                     <!-- Search form -->
-                    <form class="flex items-center gap-2 p-3 rounded-xl bg-white w-full md:w-4/5"
-                        onsubmit="">
+                    <form class="flex items-center gap-2 p-3 rounded-xl bg-white w-full md:w-4/5" onsubmit="">
                         <label for="city-search" class="sr-only">City</label>
                         <input type="text" id="city-search"
                             class="flex-1 text-gray-700 placeholder-gray-500 focus:outline-none bg-transparent"
@@ -583,7 +597,8 @@
                         <h3 class="font-bold text-gray-800 mb-4">Download App</h3>
                         <div class="space-y-3">
                             <a href="#" class="block hover:opacity-80 transition">
-                                <img src="../multimedia/app-store-dark.png" alt="Download on App Store" class="h-12 w-full">
+                                <img src="../multimedia/app-store-dark.png" alt="Download on App Store"
+                                    class="h-12 w-full">
                             </a>
                             <a href="#" class="block hover:opacity-80 transition">
                                 <img src="../multimedia/google-play-dark.png" alt="Download on Google Play"
@@ -602,7 +617,8 @@
             </p>
         </div>
     </footer>
+
+    <script type="module" src="../script/nav.js"></script>
 </body>
 
 </html>
-

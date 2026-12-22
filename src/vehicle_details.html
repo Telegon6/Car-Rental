@@ -10,6 +10,21 @@
 
 <body>
     <header>
+        <div class="container py-2 text-sm">
+            <div id="nav-logged-out" class="hidden">
+                <div class="flex justify-end gap-3 px-2">
+                    <a href="login.html" class="font-semibold text-[#5937E0]">Login</a>
+                    <span aria-hidden="true" class="text-[#5937E0]">|</span>
+                    <a href="sign_up.html" class="font-semibold text-[#5937E0]">Sign up</a>
+                </div>
+            </div>
+            <div id="nav-logged-in" class="hidden">
+                <div class="flex items-center justify-between px-2">
+                    <p id="nav-welcome" class="font-semibold">Welcome</p>
+                    <button id="logout-button" type="button" class="font-bold text-[#5937E0] cursor-pointer">Logout</button>
+                </div>
+            </div>
+        </div>
         <nav class="container flex justify-between items-center py-5" aria-label="Main navigation">
             <!-- Logo -->
             <a href="index.html" aria-label="Car Rental Home">
