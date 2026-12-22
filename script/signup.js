@@ -1,5 +1,5 @@
 import { auth, db } from "./firebase.js";
-import { createUserWithEmailAndPassword, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { createUserWithEmailAndPassword, updateProfile, deleteUser } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const signupForm = document.getElementById("signup-form");
@@ -51,6 +51,7 @@ signupForm.addEventListener("submit", async (e) => {
 
     try {
         userCredential = await createUserWithEmailAndPassword(auth, email, passwordInput.value);
+        await updateProfile(userCredential.user, { displayName: fullName });
         await setDoc(doc(db, "users", userCredential.user.uid), {
             fullName: fullName,
             email: email,
