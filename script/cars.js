@@ -16,6 +16,7 @@ async function loadCars() {
         }
 
         querySnapshot.forEach((car) => {
+            console.log(car.id);
             const data = car.data();
             const clone = carCardTemplate.content.cloneNode(true);
 
@@ -29,7 +30,7 @@ async function loadCars() {
             clone.querySelector(".car-fuel").textContent = data.fuel;
             clone.querySelector(".car-transmission").textContent = data.transmission;
             clone.querySelector(".car-seats").textContent = `${data.seats} Seats`;
-
+            clone.querySelector("a").href = `vehicle_details.html?id=${car.id}`;
             carGrid.appendChild(clone);
         });
     } catch (error) {
@@ -38,7 +39,7 @@ async function loadCars() {
     }
 }
 
-function setLoading(isLoading) { 
+function setLoading(isLoading) {
     carStatus.textContent = isLoading ? "Loading cars..." : "";
 }
 
