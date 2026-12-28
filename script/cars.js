@@ -1,14 +1,45 @@
 import { db } from "./firebase.js";
 import { collection, getDocs } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+const carGrid = document.getElementById("car-grid");
+const carCardTemplate = document.getElementById("car-card");
+const carStatus = document.getElementById("car-status");
+
 async function loadCars() {
+    setLoading(true);
     try {
-        const carsRef = collection(db, "cars");
-        const docSnap = await getDocs(carsRef);
-        docSnap.forEach((car) => console.log(car.id, car.data()));
+        const querySnapshot = await getDocs(collection(db, "cars"));
+        setLoading(false);
+
+        if (querySnapshot.empty) {
+            carStatus.textContent = "No cars are available right now.";
+        }
+
+        querySnapshot.forEach((car) => {
+            const data = car.data();
+            const clone = carCardTemplate.content.cloneNode(true);
+
+            const image = clone.querySelector(".car-image");
+            image.src = data.imageUrl;
+            image.alt = data.name;
+
+            clone.querySelector(".car-model").textContent = data.name;
+            clone.querySelector(".car-type").textContent = data.type;
+            clone.querySelector(".car-price").textContent = "$" + data.pricePerDay;
+            clone.querySelector(".car-fuel").textContent = data.fuel;
+            clone.querySelector(".car-transmission").textContent = data.transmission;
+            clone.querySelector(".car-seats").textContent = `${data.seats} Seats`;
+
+            carGrid.appendChild(clone);
+        });
     } catch (error) {
         console.error(error);
+        carStatus.textContent = "We couldn't load the cars. Please refresh and try again.";
     }
+}
+
+function setLoading(isLoading) { 
+    carStatus.textContent = isLoading ? "Loading cars..." : "";
 }
 
 loadCars();

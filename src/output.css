@@ -11,7 +11,6 @@
     --color-red-700: oklch(50.5% 0.213 27.518);
     --color-orange-100: oklch(95.4% 0.038 75.164);
     --color-orange-600: oklch(64.6% 0.222 41.116);
-    --color-amber-400: oklch(82.8% 0.189 84.429);
     --color-amber-800: oklch(47.3% 0.137 46.201);
     --color-yellow-700: oklch(55.4% 0.135 66.442);
     --color-gray-50: oklch(98.5% 0.002 247.839);
@@ -397,6 +396,12 @@
   .table {
     display: table;
   }
+  .aspect-\[2\/2\] {
+    aspect-ratio: 2/2;
+  }
+  .aspect-\[3\/2\] {
+    aspect-ratio: 3/2;
+  }
   .h-1 {
     height: calc(var(--spacing) * 1);
   }
@@ -567,30 +572,6 @@
   .transform {
     transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
   }
-  .cursor-auto {
-    cursor: auto;
-  }
-  .cursor-cell {
-    cursor: cell;
-  }
-  .cursor-context-menu {
-    cursor: context-menu;
-  }
-  .cursor-copy {
-    cursor: copy;
-  }
-  .cursor-crosshair {
-    cursor: crosshair;
-  }
-  .cursor-grab {
-    cursor: grab;
-  }
-  .cursor-grabbing {
-    cursor: grabbing;
-  }
-  .cursor-nw-resize {
-    cursor: nw-resize;
-  }
   .cursor-pointer {
     cursor: pointer;
   }
@@ -635,12 +616,6 @@
   }
   .justify-end {
     justify-content: flex-end;
-  }
-  .justify-evenly {
-    justify-content: space-evenly;
-  }
-  .justify-items-stretch {
-    justify-items: stretch;
   }
   .gap-1 {
     gap: calc(var(--spacing) * 1);
@@ -797,12 +772,6 @@
   .bg-\[\#FF9E0C\] {
     background-color: #FF9E0C;
   }
-  .bg-\[\#\] {
-    background-color: #;
-  }
-  .bg-amber-800 {
-    background-color: var(--color-amber-800);
-  }
   .bg-gray-300 {
     background-color: var(--color-gray-300);
   }
@@ -817,9 +786,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--color-white) 20%, transparent);
     }
-  }
-  .bg-yellow-700 {
-    background-color: var(--color-yellow-700);
   }
   .bg-gradient-to-br {
     --tw-gradient-position: to bottom right in oklab;
@@ -840,6 +806,9 @@
   .to-\[\#f57c00\] {
     --tw-gradient-to: #f57c00;
     --tw-gradient-stops: var(--tw-gradient-via-stops, var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));
+  }
+  .object-contain {
+    object-fit: contain;
   }
   .object-cover {
     object-fit: cover;
@@ -927,6 +896,9 @@
   }
   .py-25 {
     padding-block: calc(var(--spacing) * 25);
+  }
+  .pt-2 {
+    padding-top: calc(var(--spacing) * 2);
   }
   .pt-4 {
     padding-top: calc(var(--spacing) * 4);
@@ -1025,26 +997,11 @@
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
   }
-  .text-\[\#59\] {
-    color: #59;
-  }
-  .text-\[\#593\] {
-    color: #593;
-  }
   .text-\[\#5937E0\] {
     color: #5937E0;
   }
-  .text-\[\#5937E\] {
-    color: #5937E;
-  }
-  .text-\[\#5937\] {
-    color: #5937;
-  }
   .text-\[\#FF9E0C\] {
     color: #FF9E0C;
-  }
-  .text-\[\#\] {
-    color: #;
   }
   .text-gray-100 {
     color: var(--color-gray-100);
