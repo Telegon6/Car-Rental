@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="output.css">
     <title>Car Rental | Vehicles</title>
 </head>
+
 <body>
     <header>
         <div class="container py-2 text-sm">
@@ -19,7 +21,8 @@
             <div id="nav-logged-in" class="hidden">
                 <div class="flex items-center justify-between px-2">
                     <p id="nav-welcome" class="font-semibold">Welcome</p>
-                    <button id="logout-button" type="button" class="font-bold text-[#5937E0] cursor-pointer">Logout</button>
+                    <button id="logout-button" type="button"
+                        class="font-bold text-[#5937E0] cursor-pointer">Logout</button>
                 </div>
             </div>
         </div>
@@ -33,7 +36,7 @@
             <ul class="flex gap-5">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="vehicles.html">Vehicles</a></li>
-                
+
                 <li><a href="about_us.html">About Us</a></li>
                 <li><a href="contact-us.html">Contact Us</a></li>
             </ul>
@@ -74,36 +77,41 @@
             </a>
         </div>
         <div class="py-10 space-y-4">
-            <div class="grid grid-cols-3 gap-6">
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
+            <p id="car-status" class="text-sm text-gray-500"></p>
+            <div id="car-grid" class="grid grid-cols-3 gap-6">
+                <template id="car-card">
+                    <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                        <img class="car-image w-full aspect-[3/2] bg-white object-contain" alt="">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="car-model font-semibold"></p>
+                                <p class="car-type text-xs text-gray-500"></p>
+                            </div>
+                            <div>
+                                <p class="car-price font-bold text-[#5937E0]"></p>
+                                <p class="text-xs text-gray-500">per day</p>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
+                        <ul class="flex justify-between">
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/gear-shift.svg" alt="">
+                                <p class="car-transmission text-xs text-gray-500"></p>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/fuel-tank.svg" alt="">
+                                <p class="car-fuel text-xs text-gray-500"></p>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/safety-seat-car-svgrepo-com.svg" alt="">
+                                <p class="car-seats text-xs text-gray-500"></p>
+                            </li>
+                        </ul>
+                        <a href="" class="block bg-[#5937E0] rounded-lg p-2 text-white text-center text-sm">View
+                            Details</a>
                     </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block bg-[#5937E0] rounded-lg p-2 text-white text-center text-sm">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                </template>
+
+                <!-- <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
                     <img class="w-full" src="../multimedia/toyota.png" alt="">
                     <div class="flex justify-between">
                         <div>
@@ -326,7 +334,7 @@
                         </li>
                     </ul>
                     <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="flex justify-around py-10 bg-[#FAFAFA] rounded-4xl my-8">
@@ -448,7 +456,8 @@
                         <h3 class="font-bold text-gray-800 mb-4">Download App</h3>
                         <div class="space-y-3">
                             <a href="#" class="block hover:opacity-80 transition">
-                                <img src="../multimedia/app-store-dark.png" alt="Download on App Store" class="h-12 w-full">
+                                <img src="../multimedia/app-store-dark.png" alt="Download on App Store"
+                                    class="h-12 w-full">
                             </a>
                             <a href="#" class="block hover:opacity-80 transition">
                                 <img src="../multimedia/google-play-dark.png" alt="Download on Google Play"
@@ -469,5 +478,7 @@
     </footer>
 
     <script type="module" src="../script/nav.js"></script>
+    <script type="module" src="../script/cars.js"></script>
 </body>
+
 </html>
