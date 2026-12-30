@@ -12,6 +12,8 @@ The page layouts are finished. Functionality is being added one feature at a tim
 - User authentication: sign up, log in and log out with email and password
 - User profile saved to Firestore when someone signs up
 - Navbar that changes with the sign-in state
+- Cars loaded from Firestore on the home, vehicles and details pages
+
 
 **Planned**
 - Listing cars from Firestore
@@ -20,6 +22,7 @@ The page layouts are finished. Functionality is being added one feature at a tim
 - Search and filters
 - Responsive layouts for tablet and mobile
 - Possible extras: Google sign-in, forgot password, cancel booking
+- Listing cars from Firestore
 
 ## Run locally
 
@@ -45,7 +48,7 @@ The app uses a Firebase project for authentication and the database. The web con
 ## Project structure
 
 - `src/` – the HTML pages and the Tailwind input and output CSS
-- `script/` – the JavaScript modules (Firebase setup, sign up, login and the navbar)
+- `script/` – the JavaScript modules (Firebase setup, sign up, login, navbar, car list and car details)
 - `multimedia/` – logos, icons and images
 
 ## Credits
@@ -53,5 +56,6 @@ The app uses a Firebase project for authentication and the database. The web con
 - **Layout:** based on a free design by Figma.guru, which I modified by adjusting and duplicating components.
 - **Booking form:** the look is from the original design. Making it work is my part, and it is in progress.
 - **Login and sign-up pages, the navbar sign-in strip and all Firebase code:** added by me.
+- **Seat icon:** from SVG Repo.
 
 Developed by Samuel.
