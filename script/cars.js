@@ -5,18 +5,20 @@ const carGrid = document.getElementById("car-grid");
 const carCardTemplate = document.getElementById("car-card");
 const carStatus = document.getElementById("car-status");
 
+const params = new URLSearchParams(window.location.search);
+const id = params.get("id");
+
 async function loadCars() {
     setLoading(true);
     try {
         const querySnapshot = await getDocs(collection(db, "cars"));
         setLoading(false);
-
-        if (querySnapshot.empty) {
-            carStatus.textContent = "No cars are available right now.";
-        }
+        let shownCount = 0;
 
         querySnapshot.forEach((car) => {
-            console.log(car.id);
+            if (car.id === id) {
+                return;
+            }
             const data = car.data();
             const clone = carCardTemplate.content.cloneNode(true);
 
@@ -32,7 +34,12 @@ async function loadCars() {
             clone.querySelector(".car-seats").textContent = `${data.seats} Seats`;
             clone.querySelector("a").href = `vehicle_details.html?id=${car.id}`;
             carGrid.appendChild(clone);
+            shownCount++;
         });
+
+        if (shownCount === 0) {
+            carStatus.textContent = "There are no cars to show right now.";
+        }
     } catch (error) {
         console.error(error);
         carStatus.textContent = "We couldn't load the cars. Please refresh and try again.";

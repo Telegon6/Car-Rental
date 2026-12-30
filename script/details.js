@@ -10,10 +10,6 @@ const equipmentList = document.getElementById("equipment-list");
 const equipmentTemplate = document.getElementById("equipment-item");
 
 async function loadCar() {
-    const name = document.getElementById("detail-name");
-    const price = document.getElementById("detail-price");
-    const image = document.getElementById("detail-image");
-
     if (!id) {
         detailStatus.textContent = "No car selected. Pick one from the Vehicles page.";
         return;
@@ -30,17 +26,17 @@ async function loadCar() {
         }
 
         const data = carSnap.data();
+        const image = document.getElementById("detail-image");
 
-        name.textContent = data.name;
-        price.textContent = `$${data.pricePerDay}`;
         image.src = data.imageUrl;
         image.alt = data.name;
-
+        document.getElementById("detail-name").textContent = data.name;
+        document.getElementById("detail-price").textContent = `$${data.pricePerDay}`;
         document.getElementById("detail-transmission").textContent = data.transmission;
         document.getElementById("detail-fuel").textContent = data.fuel;
         document.getElementById("detail-seats").textContent = data.seats;
         document.getElementById("detail-type").textContent = data.type;
-        // document.getElementById("detail-brand").textContent = data.brand;
+        document.getElementById("detail-ac").textContent = data.features?.includes("Air Conditioner") ? "Yes" : "No";
         document.getElementById("detail-city").textContent = data.city;
 
         data.features?.forEach((feature) => {

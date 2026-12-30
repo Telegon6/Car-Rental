@@ -69,7 +69,7 @@
                     </div>
                 </div>
                 <div class="space-y-10">
-                    <h4 class="font-bold text-xl">Technical Specification</h4>
+                    <h3 class="font-bold text-2xl">Specification</h3>
                     <div class="grid grid-cols-3 gap-6">
                         <div class="p-6 space-y-2 bg-[#FAFAFA] rounded-2xl">
                             <img class="h-7" src="../multimedia/gear-shift.svg" alt="">
@@ -84,13 +84,9 @@
                         <div class="p-6 space-y-2 bg-[#FAFAFA] rounded-2xl">
                             <img class="h-7" src="../multimedia/air-conditioner.svg" alt="">
                             <p class="font-semibold">Air Conditioner</p>
-                            <p class="text-sm text-gray-500">Present</p>
+                            <p id="detail-ac" class="text-sm text-gray-500"></p>
                         </div>
-                        <div class="p-6 space-y-2 bg-[#FAFAFA] rounded-2xl">
-                            <img class="h-7" src="../multimedia/safety-seat-car-svgrepo-com.svg" alt="">
-                            <p class="font-semibold">Seats</p>
-                            <p id="detail-seats" class="text-sm text-gray-500"></p>
-                        </div>
+                        
                         <div class="p-6 space-y-2 bg-[#FAFAFA] rounded-2xl">
                             <img class="h-7" src="../multimedia/car-logo.svg" alt="">
                             <p class="font-semibold">Type</p>
@@ -101,44 +97,22 @@
                             <p class="font-semibold">City</p>
                             <p id="detail-city" class="text-sm text-gray-500"></p>
                         </div>
+                        <div class="p-6 space-y-2 bg-[#FAFAFA] rounded-2xl">
+                            <img class="h-7" src="../multimedia/safety-seat-car-svgrepo-com.svg" alt="">
+                            <p class="font-semibold">Seats</p>
+                            <p id="detail-seats" class="text-sm text-gray-500"></p>
+                        </div>
                     </div>
                     <a class="p-3 bg-[#5937E0] text-white block text-center w-1/2 rounded-lg" href="">Rent a car</a>
                     <div>
                         <h4 class="font-bold text-xl mb-6">Car Equipment</h4>
                         <div id="equipment-list" class="grid grid-cols-2 gap-y-4"></div>
-
                         <template id="equipment-item">
                             <div class="flex gap-4">
                                 <img src="../multimedia/mark-checked.svg" alt="">
                                 <p class="equipment-name text-gray-400 font-medium"></p>
                             </div>
                         </template>
-                        <!-- <div class="grid grid-cols-2 gap-y-4">
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                            <div class="flex gap-4">
-                                <img src="../multimedia/mark-checked.svg" alt="">
-                                <p class="text-gray-400 font-medium">ABS</p>
-                            </div>
-                        </div> -->
                     </div>
                 </div>
             </div>
@@ -146,178 +120,41 @@
         <section class="container py-10 space-y-8">
             <div class="flex justify-between items-center">
                 <h1 class="text-4xl font-bold w-sm">Other cars</h1>
-                <a class="font-bold" href="">View All <span><img class="inline w-4" src="../multimedia/arrow-right.svg"
-                            alt=""></span></a>
+                <a class="font-bold" href="vehicles.html">View All <span><img class="inline w-4" src="../multimedia/arrow-right.svg" alt=""></span></a>
             </div>
-            <div class="grid grid-cols-3 gap-6">
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
+            <p id="car-status" class="text-sm text-gray-500"></p>
+            <div id="car-grid" class="grid grid-cols-3 gap-6">
+                <template id="car-card">
+                    <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
+                        <img class="car-image w-full aspect-[3/2] bg-white object-contain" alt="">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="car-model font-semibold"></p>
+                                <p class="car-type text-xs text-gray-500"></p>
+                            </div>
+                            <div>
+                                <p class="car-price font-bold text-[#5937E0]"></p>
+                                <p class="text-xs text-gray-500">per day</p>
+                            </div>
                         </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
+                        <ul class="flex justify-between">
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/gear-shift.svg" alt="">
+                                <p class="car-transmission text-xs text-gray-500"></p>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/fuel-tank.svg" alt="">
+                                <p class="car-fuel text-xs text-gray-500"></p>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <img src="../multimedia/safety-seat-car-svgrepo-com.svg" alt="">
+                                <p class="car-seats text-xs text-gray-500"></p>
+                            </li>
+                        </ul>
+                        <a href="" class="block bg-[#5937E0] rounded-lg p-2 text-white text-center text-sm">View
+                            Details</a>
                     </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block bg-[#5937E0] rounded-lg p-2 text-white text-center text-sm">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
-                    </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block bg-[#5937E0] text-sm rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
-                    </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
-                    </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
-                    </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
-                <div class="space-y-6 p-8 bg-[#FAFAFA] rounded-xl">
-                    <img class="w-full" src="../multimedia/toyota.png" alt="">
-                    <div class="flex justify-between">
-                        <div>
-                            <p class="font-semibold">Mercedes</p>
-                            <p class="text-xs text-gray-500">Sedan</p>
-                        </div>
-                        <div>
-                            <p class="font-bold text-[#5937E0]">$25</p>
-                            <p class="text-xs text-gray-500">per day</p>
-                        </div>
-                    </div>
-                    <ul class="flex justify-between">
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/gear-shift.svg" alt="">
-                            <p class="text-xs text-gray-500">Automatic</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/fuel-tank.svg" alt="">
-                            <p class="text-xs text-gray-500">PB 95</p>
-                        </li>
-                        <li class="flex items-center gap-2">
-                            <img src="../multimedia/air-conditioner.svg" alt="">
-                            <p class="text-xs text-gray-500">Air Conditioner</p>
-                        </li>
-                    </ul>
-                    <a href="" class="block text-sm bg-[#5937E0] rounded-lg p-2 text-white text-center">View Details</a>
-                </div>
+                </template>
             </div>
         </section>
     </main>
@@ -453,6 +290,7 @@
     </footer>
     <script type="module" src="../script/nav.js"></script>
     <script type="module" src="../script/details.js"></script>
+    <script type="module" src="../script/cars.js"></script>
 </body>
 
 </html>
